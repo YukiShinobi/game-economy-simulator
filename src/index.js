@@ -55,11 +55,12 @@ export function simulateEconomy({
     });
   }
 
-  return { config: { players, days }, balances, history, minted, removed, final: history.at(-1) };
+  return { config: { players, days, startingBalance }, balances, history, minted, removed, final: history.at(-1) };
 }
 
 export function inflationPercent(result) {
-  const initial = result.config.players * 500;
+  const initial = result.config.players * (result.config.startingBalance ?? 500);
+  if (initial === 0) return null;
   return Number((((result.final.totalSupply - initial) / initial) * 100).toFixed(2));
 }
 
@@ -69,6 +70,6 @@ export function healthSummary(result) {
   return {
     inflation,
     concentrationRatio: Number(ratio.toFixed(2)),
-    warning: inflation > 100 ? 'Currency supply is expanding too quickly.' : ratio > 5 ? 'Wealth concentration is high.' : 'Economy is inside the current guardrails.'
+    warning: inflation === null ? 'Inflation is undefined for zero starting supply.' : inflation > 100 ? 'Currency supply is expanding too quickly.' : ratio > 5 ? 'Wealth concentration is high.' : 'Economy is inside the current guardrails.'
   };
 }
