@@ -56,9 +56,8 @@ This is a modelling project, not an economy plugin. The point is to tune decisio
 
 <div align="center"><sub>YukiShinobi // balance the economy before players break it for you.</sub></div>
 
+## Reproduce the result
 
-## Scope and maintenance — October 2026
+Running the same seeded configuration reproduces the same result, the model keeps supply non-negative, and the health report exposes inflation and warning metrics. Compare two locally supplied reward/sink configurations using the same seed before attributing differences to a policy. No live server balances are used.
 
-A deterministic simulation and modelling exercise. Its output reflects configured assumptions rather than verified market or game-server economics.
-
-These repositories document individual experiments or products. A README describes the codebase but is not a claim of independently verified production availability. For current flagship work see [Project Creation](https://github.com/YukiShinobi/project-creation), [Veyra](https://github.com/YukiShinobi/YukiShinobi-veyra), and [Simply Management](https://github.com/YukiShinobi/SIMPLYMANAGEMENT-WEBSITE).
+Local verification (28 December 2026): `npm test`; **3 tests passed** using Node 24. The suite checks the local implementation, not a deployed service.
