@@ -19,3 +19,17 @@ test('health summary returns usable metrics', () => {
   assert.equal(typeof summary.inflation, 'number');
   assert.equal(typeof summary.warning, 'string');
 });
+
+test('inflation uses the configured starting supply', () => {
+  const result = simulateEconomy({ players: 2, days: 1, startingBalance: 100, dailyReward: 50, rewardVariance: 0, sinkChance: 0, taxRate: 0 });
+  assert.equal(result.final.totalSupply, 300);
+  assert.equal(healthSummary(result).inflation, 50);
+  assert.equal(result.minted - result.removed, result.final.totalSupply);
+});
+
+test('zero starting supply has undefined percentage inflation', () => {
+  const result = simulateEconomy({ players: 2, days: 1, startingBalance: 0, dailyReward: 50, rewardVariance: 0, sinkChance: 0, taxRate: 0 });
+  assert.equal(result.final.totalSupply, 100);
+  assert.equal(healthSummary(result).inflation, null);
+  assert.match(healthSummary(result).warning, /undefined/);
+});

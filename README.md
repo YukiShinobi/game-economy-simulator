@@ -60,4 +60,8 @@ This is a modelling project, not an economy plugin. The point is to tune decisio
 
 Running the same seeded configuration reproduces the same result, the model keeps supply non-negative, and the health report exposes inflation and warning metrics. Compare two locally supplied reward/sink configurations using the same seed before attributing differences to a policy. No live server balances are used.
 
-Local verification (28 December 2026): `npm test`; **3 tests passed** using Node 24. The suite checks the local implementation, not a deployed service.
+Local verification (28 December 2026): `npm test`; **5 tests passed** using Node 24. The suite checks the local implementation, not a deployed service.
+
+## Compare two economy policies
+
+Run `npm run simulate`. This synthetic 100-player, 30-day rehearsal uses seed 42 and 200 units per player. The baseline ends at 232,260 units (+1,061.30% supply); larger sinks reduce final supply to 93,626 (+368.13%). Inflation now uses the configured starting supply; a zero starting supply returns `null` rather than a misleading percentage. The script is local and deterministic.
